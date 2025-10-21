@@ -1,0 +1,58 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: HF Inference",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/vibevoice_jax/hf/inference.py",
+            "args": [
+                "--txt_path",
+                "sample.txt",
+                "--model_path",
+                "../VibeVoice-1.5B"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: JAX Inference",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/vibevoice_jax/inference.py",
+            "args": [
+                "--txt_path",
+                "sample.txt",
+                "--model_path",
+                "../VibeVoice-1.5B",
+                "--voice",
+                "voices/en-Frank_man.wav",
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: Convert Weights",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/convert_weights.py",
+            "args": [
+                "--source-path",
+                "../VibeVoice-1.5B",
+                "--dest-path",
+                "weights"
+            ],
+        },
+        {
+            "name": "Python: Compare LLM",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/compare_llm.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
